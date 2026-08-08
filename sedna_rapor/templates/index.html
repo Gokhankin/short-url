@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedna Excel Rapor Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background Blur Decorative Gradients -->
+    <div class="bg-gradient bg-grad-1"></div>
+    <div class="bg-gradient bg-grad-2"></div>
+    <div class="bg-gradient bg-grad-3"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Panel -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-file-excel logo-icon"></i>
+                <div class="logo-text">
+                    <h2>SEDNA</h2>
+                    <span>Raporlama Paneli</span>
+                </div>
+            </div>
+            
+            <!-- Download All Premium Button -->
+            <button class="download-all-btn" onclick="triggerDownloadAll()">
+                <i class="fa-solid fa-file-zipper"></i>
+                <span>Tümünü İndir (ZIP)</span>
+            </button>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Tüm Raporlar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p><i class="fa-solid fa-shield-halved"></i> 192.168.0.41 Secure</p>
+                <span>v1.0.0 © 2026 Sezonu</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="header-bar">
+                <div class="welcome-text">
+                    <h1>Excel Raporlama Dashboard</h1>
+                    <p>Otelinizin Sedna veritabanından kurumsal şablonlu, biçimlendirilmiş Excel raporları çekin.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="user-info">
+                        <h4>Yönetici</h4>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Control Center: Date Filters -->
+            <section class="control-center">
+                <div class="control-title">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <h3>Tarih Filtresi Kontrol Paneli</h3>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="start_date">Başlangıç Tarihi</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <input type="date" id="start_date" name="start_date" value="2026-01-01">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label for="end_date">Bitiş Tarihi</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-calendar-xmark"></i>
+                            <input type="date" id="end_date" name="end_date" value="2026-12-31">
+                        </div>
+                    </div>
+                    <div class="filter-info">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>Seçilen tarih aralığı, listelenen tüm forecast ve analiz raporlarında geçerli olacaktır.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Grid -->
+            <section class="reports-section">
+                <div class="section-title">
+                    <i class="fa-solid fa-list-check"></i>
+                    <h2>Kullanılabilir Excel Raporları</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <!-- Report 1 -->
+                    <div class="report-card" data-id="11001">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Room Type Forecast Raporu</h3>
+                            <p class="code">Sedna Kod: 11001</p>
+                            <p class="description">Oda tiplerine göre doluluk tahminlerini ve oda bazlı dağılımları Excel olarak çeker.</p>
+                            <span class="badge badge-normal">Comp Hariç</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('11001')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 2 -->
+                    <div class="report-card" data-id="101001">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>General Forecast Analysis</h3>
+                            <p class="code">Sedna Kod: 101001</p>
+                            <p class="description">Genel otel doluluk analizi, oda-pax tahminleri ve rezervasyon kaynakları listesi.</p>
+                            <span class="badge badge-normal">Comp Hariç</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('101001')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 3 -->
+                    <div class="report-card" data-id="445">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Cancel Reservation Report</h3>
+                            <p class="code">Sedna Kod: 445</p>
+                            <p class="description">Belirtilen tarihlerde iptal edilmiş olan tüm rezervasyonların detaylı dökümü.</p>
+                            <span class="badge badge-danger">Comp Hariç</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('445')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 4 -->
+                    <div class="report-card" data-id="0101005">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Nationality Forecast Analysis</h3>
+                            <p class="code">Sedna Kod: 0101005</p>
+                            <p class="description">Misafirlerin milliyetlerine göre gelecek dönem doluluk tahmini ve oda dağılımları.</p>
+                            <span class="badge badge-normal">Comp Hariç</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('0101005')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 5 -->
+                    <div class="report-card" data-id="0101006">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Board Type Forecast Analysis</h3>
+                            <p class="code">Sedna Kod: 0101006</p>
+                            <p class="description">Pansiyon tiplerine (Half Board, All Inclusive vb.) göre gelecek dönem oda/pax tahminleri.</p>
+                            <span class="badge badge-normal">Comp Hariç</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('0101006')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 6 -->
+                    <div class="report-card" data-id="0103901_agency">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Accommodation Report (Acente)</h3>
+                            <p class="code">Sedna Kod: 0103901</p>
+                            <p class="description">Konaklama analizi raporunu acente bazında özetleyerek ve toplamlar alarak çeker.</p>
+                            <span class="badge badge-success">Acente Bazında</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('0103901_agency')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 7 -->
+                    <div class="report-card" data-id="0103901_board">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-kitchen-set"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Accommodation (Acente & Pansiyon)</h3>
+                            <p class="code">Sedna Kod: 0103901</p>
+                            <p class="description">Konaklama analizi raporunu acente ve pansiyon tipi kırılımlarıyla şıklaştırılmış çeker.</p>
+                            <span class="badge badge-success">Acente & Pansiyon</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('0103901_board')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+
+                    <!-- Report 8 -->
+                    <div class="report-card" data-id="03011007">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3>Department Revenue Tax Report</h3>
+                            <p class="code">Sedna Kod: 03011007</p>
+                            <p class="description">Departman bazında günlük KDV matrahlarını, vergi kırılımlarını ve gelir dökümünü çeker.</p>
+                            <span class="badge badge-warning">Vergi & Gelir</span>
+                        </div>
+                        <button class="download-btn" onclick="triggerDownload('03011007')">
+                            <i class="fa-solid fa-download"></i> Excel İndir
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden Form for Seamless Downloads -->
+    <form id="downloadForm" action="/export" method="POST" style="position: absolute; left: -9999px; top: -9999px;">
+        <input type="hidden" name="report_id" id="form_report_id">
+        <input type="hidden" name="start_date" id="form_start_date">
+        <input type="hidden" name="end_date" id="form_end_date">
+    </form>
+
+    <!-- Visual Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-box">
+            <i class="fa-solid fa-spinner fa-spin loader-spinner"></i>
+            <h3>Excel Raporu Oluşturuluyor</h3>
+            <p>Sedna SQL Server veritabanından ham veriler çekiliyor ve kurumsal tema şablonuyla biçimlendiriliyor...</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function triggerDownload(reportId) {
+            const startDate = document.getElementById('start_date').value;
+            const endDate = document.getElementById('end_date').value;
+
+            // Show Loading State
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.classList.add('active');
+
+            // Trigger direct, secure download via GET query (never blocked by browser security)
+            window.location.href = '/export?report_id=' + encodeURIComponent(reportId) + 
+                                  '&start_date=' + encodeURIComponent(startDate) + 
+                                  '&end_date=' + encodeURIComponent(endDate);
+
+            // Auto Hide Loading after 3.5 seconds (gives a realistic feedback loop as file downloads)
+            setTimeout(() => {
+                overlay.classList.remove('active');
+            }, 3500);
+        }
+
+        function triggerDownloadAll() {
+            const startDate = document.getElementById('start_date').value;
+            const endDate = document.getElementById('end_date').value;
+
+            // Show Loading State with custom text
+            const overlay = document.getElementById('loadingOverlay');
+            const loaderTitle = overlay.querySelector('.loader-box h3');
+            const loaderDesc = overlay.querySelector('.loader-box p');
+            
+            const originalTitle = loaderTitle.innerText;
+            const originalDesc = loaderDesc.innerText;
+
+            loaderTitle.innerText = "Tüm Raporlar Hazırlanıyor";
+            loaderDesc.innerText = "SQL Server'dan 8 farklı rapor çekilip, kurumsal biçimlendirmeler yapılıyor ve ZIP arşivine ekleniyor. Lütfen bekleyin...";
+
+            overlay.classList.add('active');
+
+            window.location.href = '/export_all?start_date=' + encodeURIComponent(startDate) + 
+                                  '&end_date=' + encodeURIComponent(endDate);
+
+            // Since generating 8 reports can take slightly longer (around 8-10 seconds), 
+            // let's auto-hide the loading screen after 10 seconds.
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                // Restore original texts after exit animation completes
+                setTimeout(() => {
+                    loaderTitle.innerText = originalTitle;
+                    loaderDesc.innerText = originalDesc;
+                }, 400);
+            }, 10000);
+        }
+    </script>
+</body>
+</html>

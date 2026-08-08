@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Adakoy | Room Distribution & Shortage Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080a0c;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-color: #2da8b5;
+            --success-color: #4ade80;
+            --danger-color: #f87171;
+            --warning-color: #fbbf24;
+            --stop-color: #a855f7;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(45, 168, 181, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(248, 113, 113, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-section p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            padding: 10px 20px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Room Grid */
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .room-card {
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .room-number {
+            font-size: 18px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .room-type {
+            font-size: 9px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        /* Status Colors */
+        .status-occupied { border-left: 4px solid var(--danger-color); }
+        .status-vacant-clean { border-left: 4px solid var(--success-color); }
+        .status-vacant-dirty { border-left: 4px solid var(--warning-color); }
+
+        .dot-occupied { background: var(--danger-color); box-shadow: 0 0 10px var(--danger-color); }
+        .dot-vacant-clean { background: var(--success-color); box-shadow: 0 0 10px var(--success-color); }
+        .dot-vacant-dirty { background: var(--warning-color); box-shadow: 0 0 10px var(--warning-color); }
+
+        /* Shortage Sidebar */
+        .shortage-list {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .shortage-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            animation: pulse 2s infinite;
+        }
+
+        .shortage-item.type-overbooking {
+            background: rgba(248, 113, 113, 0.05);
+            border-color: rgba(248, 113, 113, 0.2);
+        }
+
+        .shortage-item.type-stop-sale {
+            background: rgba(168, 85, 247, 0.05);
+            border-color: rgba(168, 85, 247, 0.2);
+            animation: pulse-purple 2s infinite;
+        }
+
+        .shortage-date {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .shortage-detail {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shortage-type-badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .type-overbooking .shortage-type-badge {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .type-stop-sale .shortage-type-badge {
+            background: var(--stop-color);
+            color: white;
+        }
+
+        .shortage-count {
+            color: var(--danger-color);
+            font-weight: 700;
+        }
+
+        @keyframes pulse {
+            0% { border-color: rgba(248, 113, 113, 0.2); }
+            50% { border-color: rgba(248, 113, 113, 0.5); }
+            100% { border-color: rgba(248, 113, 113, 0.2); }
+        }
+
+        @keyframes pulse-purple {
+            0% { border-color: rgba(168, 85, 247, 0.2); }
+            50% { border-color: rgba(168, 85, 247, 0.5); }
+            100% { border-color: rgba(168, 85, 247, 0.2); }
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 3px; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="glass">
+            <div class="logo-section">
+                <h1>ADAKOY SOCIETY</h1>
+                <p>Room Distribution & Shortage Engine</p>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-value" style="color: var(--success-color);">{{ data.stats.Arrivals }}</span>
+                    <span class="stat-label">Girişler</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" style="color: var(--danger-color);">{{ data.stats.Departures }}</span>
+                    <span class="stat-label">Çıkışlar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" style="color: var(--accent-color);">{{ data.stats.InHouse }}</span>
+                    <span class="stat-label">İçeridekiler</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <h2 class="section-title">Oda Dağılımı (Live Distribution)</h2>
+                <div class="room-grid glass">
+                    {% for room in data.rooms %}
+                    {% set status_class = "status-occupied" if room.OccVac == 'O' else ("status-vacant-clean" if room.DirtyClean == 'C' else "status-vacant-dirty") %}
+                    {% set dot_class = "dot-occupied" if room.OccVac == 'O' else ("dot-vacant-clean" if room.DirtyClean == 'C' else "dot-vacant-dirty") %}
+                    <div class="room-card glass {{ status_class }}">
+                        <div class="status-dot {{ dot_class }}"></div>
+                        <span class="room-number">{{ room.Room }}</span>
+                        <span class="room-type">{{ room.RoomTypeCode }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <aside>
+                <h2 class="section-title">Short Durumu (Shortages)</h2>
+                <div class="shortage-list glass">
+                    {% if data.shortages|length > 0 %}
+                        {% for item in data.shortages %}
+                        <div class="shortage-item type-{{ item.Type.lower().replace(' ', '-') }}">
+                            <span class="shortage-date">{{ item.StayDate }}</span>
+                            <div class="shortage-detail">
+                                <span>{{ item.RoomTypeCode }}</span>
+                                <div>
+                                    {% if item.Type == 'OVERBOOKING' %}
+                                        <span class="shortage-count">+{{ item.Shortage|int }}</span>
+                                    {% endif %}
+                                    <span class="shortage-type-badge">{{ item.Type }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="padding: 20px; text-align: center; color: var(--text-secondary);">
+                            <p>Önümüzdeki 30 gün boyunca short durumu bulunmuyor.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            Son Güncelleme: {{ data.updated_at }} | Adakoy Society © 2026
+        </footer>
+    </div>
+</body>
+</html>
