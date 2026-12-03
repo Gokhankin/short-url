@@ -19,6 +19,11 @@ from openpyxl.utils import get_column_letter
 
 app = Flask(__name__)
 
+import sys as _sys
+if '/home/society' not in _sys.path: _sys.path.insert(0, '/home/society')
+import adakoy_auth_guard as _auth_guard
+_auth_guard.protect_flask_app(app)
+
 # Sedna SQL Connection Configuration
 DB_CONFIG = {
     'server': os.getenv('DB_HOST', '192.168.0.41'),
